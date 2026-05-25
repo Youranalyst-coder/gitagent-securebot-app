@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  securebot:
+    build: .
+    container_name: gitagent-securebot
+    ports:
+      - "3000:3000"
+    environment:
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LYZR_API_KEY=${LYZR_API_KEY:-}
+      - GITAGENT_LYZR_AGENT_ID=${GITAGENT_LYZR_AGENT_ID:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - GITAGENT_MODEL=${GITAGENT_MODEL:-openai:gpt-4o-mini}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

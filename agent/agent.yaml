@@ -1,0 +1,36 @@
+spec_version: "0.1.0"
+name: securebot
+version: 1.0.0
+description: AI-powered security scanner & auto-fixer agent. Lives as a git repo.
+
+model:
+  preferred: "openai:gpt-4o-mini"
+  fallback:
+    - "openai:gpt-4o-mini"
+    - "anthropic:claude-sonnet-4-5-20250929"
+  constraints:
+    temperature: 0.2
+    max_tokens: 4096
+
+tools:
+  - cli
+  - read
+  - write
+  - memory
+
+skills:
+  - scan-security
+  - fix-vulnerability
+
+runtime:
+  max_turns: 30
+  timeout: 120
+
+# Compliance for security-critical work
+compliance:
+  risk_level: high
+  human_in_the_loop: true
+  data_classification: "confidential"
+  recordkeeping:
+    audit_logging: true
+    retention_days: 90

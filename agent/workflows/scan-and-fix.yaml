@@ -1,0 +1,19 @@
+name: scan-and-fix
+description: |
+  Multi-agent workflow that chains the Scanner and Fixer.
+  The Scanner emits findings, then for each finding the Fixer generates a patch.
+
+steps:
+  - skill: scan-security
+    prompt: |
+      Scan the provided code/repository for security vulnerabilities.
+      Use scan_file, find_secrets, and check_deps tools.
+      Emit each finding as a `finding` JSON block.
+      End with a `summary` block.
+    channel: scan
+
+  - skill: fix-vulnerability
+    prompt: |
+      For each finding from the previous step, produce a minimal secure fix.
+      Emit each fix as a `fix` JSON block with before/after/diff/explanation.
+    channel: fix

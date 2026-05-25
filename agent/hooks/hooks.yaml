@@ -1,0 +1,10 @@
+hooks:
+  pre_tool_use:
+    - script: audit.sh
+      description: Audit log every tool call (path, args, timestamp).
+  on_session_start:
+    - script: session-start.sh
+      description: Log session start with agent name and session ID.
+  on_error:
+    - script: alert.sh
+      description: Log errors to memory/errors.log

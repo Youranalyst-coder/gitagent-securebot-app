@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env.local
+.env
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Agent runtime artifacts
+agent/.gitagent/
